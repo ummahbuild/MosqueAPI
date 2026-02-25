@@ -1,0 +1,34 @@
+[
+  {
+    "slug": "integrating-mosque-api",
+    "title": "Integrating Mosque.API into your app",
+    "excerpt": "Step-by-step guide to add mosque data and prayer times to your Islamic app.",
+    "body": "Mosque.API provides a single REST API for mosque directory, prayer times, and jamaat times. Start by fetching nearby mosques with GET /api/mosques/nearby, then use the mosque ID to get prayer times at GET /api/mosques/:id/prayer-times. Use a Bearer token or X-API-Key header for write operations.\n\nFor mosque finders, combine /api/mosques/search and /api/mosques/nearby with your map provider. For prayer apps, cache prayer and jamaat times per mosque and refresh periodically.",
+    "image": null,
+    "related": ["building-with-mosque-data", "prayer-times-explained"]
+  },
+  {
+    "slug": "building-with-mosque-data",
+    "title": "Building with mosque data",
+    "excerpt": "Patterns for mosque finders, prayer apps, and community tools.",
+    "body": "Mosque data can power many use cases: mosque finders (search and nearby), prayer and jamaat time displays, capacity and facility info, and event listings. Use the API as the single source of truth so mosque admins update once and all apps stay in sync.\n\nConsider caching responses with short TTLs for high traffic, and use webhooks if you need real-time updates when a mosque’s data changes.",
+    "image": null,
+    "related": ["integrating-mosque-api", "use-cases-overview"]
+  },
+  {
+    "slug": "prayer-times-explained",
+    "title": "Prayer times and jamaat times",
+    "excerpt": "How the API serves calculated prayer times and congregation times.",
+    "body": "Prayer times are calculated per mosque using the mosque’s location and calculation method. The endpoint GET /api/mosques/:id/prayer-times returns the five daily prayer times; GET /api/mosques/:id/jamaat-times returns congregation (jamaat) times, which may be set by the mosque.\n\nUse these in prayer apps to show both adhan and jamaat, and to build “pray at the mosque” features that show when the next jamaat is.",
+    "image": null,
+    "related": ["integrating-mosque-api", "building-with-mosque-data"]
+  },
+  {
+    "slug": "use-cases-overview",
+    "title": "Use cases overview",
+    "excerpt": "How developers and partners use Mosque.API in production.",
+    "body": "Mosque.API is used for mosque finders (e.g. find nearest mosque, search by city), prayer and jamaat time apps, maps integration, women-focused mosque info, donations and capacity tools, and archives. Partners like PRAYATTHEMosque.com and PRAYSAP.com use the API for live mosque and prayer data.\n\nYou can start with read-only endpoints and add write flows when mosque admins need to claim and update their listings.",
+    "image": null,
+    "related": ["building-with-mosque-data", "integrating-mosque-api"]
+  }
+]

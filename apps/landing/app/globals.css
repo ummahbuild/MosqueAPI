@@ -1,0 +1,196 @@
+/* Super simple — black, white, gray only */
+:root {
+  --bg: #fff;
+  --text: #111;
+  --muted: #666;
+  --border: #e5e5e5;
+  --max: 42rem;
+  --pad: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  :root { --pad: 2rem; }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+/* Skip link: visible on focus for keyboard users */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: var(--pad);
+  padding: 0.5rem 0.75rem;
+  background: var(--text);
+  color: var(--bg);
+  text-decoration: none;
+  font-size: 0.875rem;
+  z-index: 100;
+  border-radius: 4px;
+}
+.skip-link:focus {
+  top: var(--pad);
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+}
+
+a {
+  color: var(--text);
+  text-decoration: underline;
+}
+a:hover { color: var(--muted); }
+a:focus-visible,
+button:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+
+/* Header */
+.site-header {
+  padding: var(--pad);
+  border-bottom: 1px solid var(--border);
+}
+.site-nav {
+  max-width: var(--max);
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  align-items: baseline;
+}
+.site-nav a { text-decoration: none; font-size: 0.9375rem; }
+.site-nav a:hover { text-decoration: underline; }
+.brand { font-weight: 600; }
+
+/* Main */
+.site-main {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: var(--pad);
+  min-height: 60vh;
+}
+.site-main h1 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+  letter-spacing: -0.02em;
+}
+@media (min-width: 640px) {
+  .site-main h1 { font-size: 1.75rem; }
+}
+.site-main h2 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 2rem 0 0.5rem;
+  color: var(--muted);
+}
+.site-main p { margin: 0 0 0.75rem; }
+.site-main section { margin-bottom: 1.5rem; }
+.site-main ul { padding-left: 1.25rem; margin: 0 0 0.75rem; }
+.site-main ul.unstyled { list-style: none; padding-left: 0; }
+.site-main li { margin-bottom: 0.25rem; }
+.site-main code {
+  font-size: 0.875em;
+  padding: 0.1em 0.3em;
+  background: var(--border);
+}
+
+.lead { color: var(--muted); font-size: 1rem; margin-bottom: 1.5rem; }
+.cta {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.5rem 0;
+  font-weight: 500;
+  text-decoration: underline;
+}
+.cta:hover { text-decoration: none; }
+
+/* Footer */
+.site-footer {
+  margin-top: 3rem;
+  padding: var(--pad);
+  border-top: 1px solid var(--border);
+  font-size: 0.875rem;
+  color: var(--muted);
+  text-align: center;
+}
+.site-footer a { color: var(--muted); }
+.site-footer a:hover { color: var(--text); }
+.footer-built { margin-bottom: 0.5rem; }
+.footer-social {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 0.5rem 0 0.75rem;
+}
+.footer-social a {
+  display: inline-flex;
+  width: 1.75rem;
+  height: 1.75rem;
+  text-decoration: none;
+  color: var(--muted);
+}
+.footer-social a:hover { color: var(--text); }
+.footer-social svg { width: 1rem; height: 1rem; }
+.footer-links { margin: 0; padding: 0; list-style: none; }
+.footer-links li { display: inline; }
+.footer-links li + li::before { content: ' · '; }
+
+/* Embedded API example (landing) */
+.try-api-block { margin: 1.5rem 0; padding: 1rem; border: 1px solid var(--border); border-radius: 6px; background: #fafafa; }
+.try-api-label { font-size: 0.875rem; color: var(--muted); margin: 0 0 0.5rem; }
+.try-api-pre { margin: 0 0 0.75rem; padding: 0.75rem; font-size: 0.8125rem; overflow: auto; background: #fff; border: 1px solid var(--border); border-radius: 4px; max-height: 12rem; }
+.try-api-muted { color: var(--muted); font-size: 0.875rem; margin: 0; }
+.try-api-error { color: #c00; font-size: 0.875rem; margin: 0; }
+.try-api-cta { font-size: 0.875rem; margin: 0.5rem 0 0; }
+.try-api-cta a { text-decoration: none; }
+.try-api-cta a:hover { text-decoration: underline; }
+
+/* Compact link list */
+.link-list { list-style: none; padding: 0; margin: 0; }
+.link-list li { margin-bottom: 0.35rem; }
+.link-list a { text-decoration: none; }
+.link-list a:hover { text-decoration: underline; }
+
+/* Page nav (breadcrumb-style links) */
+.page-nav { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--border); font-size: 0.875rem; color: var(--muted); }
+.page-nav a { text-decoration: none; }
+.page-nav a:hover { text-decoration: underline; }
+
+/* Blog list & search */
+.blog-search-wrap { margin-bottom: 1.25rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem; }
+.blog-search-input { padding: 0.4rem 0.6rem; font-size: 0.9375rem; border: 1px solid var(--border); border-radius: 4px; min-width: 200px; max-width: 100%; }
+.blog-search-input:focus { outline: 2px solid var(--text); outline-offset: 2px; }
+.blog-search-result { font-size: 0.875rem; color: var(--muted); }
+.blog-empty { color: var(--muted); margin: 0; }
+.blog-list { list-style: none; padding: 0; margin: 0; }
+.blog-list li { margin-bottom: 1.5rem; }
+.blog-card { border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+.blog-card-image { line-height: 0; }
+.blog-card-image img { width: 100%; height: auto; display: block; }
+.blog-card-body { padding: 1rem; }
+.blog-card-title { font-size: 1rem; font-weight: 600; margin: 0 0 0.35rem; }
+.blog-card-title a { text-decoration: none; }
+.blog-card-title a:hover { text-decoration: underline; }
+.blog-card-excerpt { font-size: 0.875rem; color: var(--muted); margin: 0 0 0.5rem; line-height: 1.5; }
+.blog-card-link { text-decoration: none; font-size: 0.875rem; }
+.blog-card-link:hover { text-decoration: underline; }
+
+/* Blog post single */
+.blog-post { margin-bottom: 1.5rem; }
+.blog-post-image { margin: 0 0 1rem; border-radius: 6px; overflow: hidden; line-height: 0; }
+.blog-post-image img { width: 100%; height: auto; display: block; }
+.blog-post-header { margin-bottom: 1rem; }
+.blog-post-excerpt { color: var(--muted); font-size: 0.9375rem; margin: 0.5rem 0 0; }
+.blog-post-body p { margin: 0 0 0.75rem; }
+.blog-related { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+.blog-related h2 { font-size: 0.9375rem; margin: 0 0 0.5rem; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }

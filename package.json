@@ -1,0 +1,27 @@
+{
+  "name": "mosque-api-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Mosque.API — Comprehensive Islamic Center Database & Prayer Times API",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ummah-build/MosqueAPI.git"
+  },
+  "author": "ummah.build",
+  "license": "MIT",
+  "workspaces": [
+    "apps/api",
+    "apps/docs",
+    "apps/landing"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspaces --if-present",
+    "build": "npm run build --workspaces --if-present",
+    "dev:api": "npm run dev --workspace=apps/api",
+    "dev:docs": "npm run dev --workspace=apps/docs",
+    "dev:landing": "npm run dev --workspace=apps/landing"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
